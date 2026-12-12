@@ -12,6 +12,7 @@ administrators:
   - new-user
 ```
 **Connecting with SSH**
+
 To ssh into the sftp server and use sftp users will need to be added to `ssh_users` in `ansible-sftp-server/group_vars/all.yml` and copy their public key to `/home/ansible/ssh_keys` on the control node.
 
 Once completed the playbook can be run to execute the tasks. 

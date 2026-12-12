@@ -1,3 +1,0 @@
-- name: Run Firewall System Role
-  ansible.builtin.include_role:
-    name: redhat.rhel_system_roles.firewall

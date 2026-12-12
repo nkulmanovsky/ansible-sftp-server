@@ -1,6 +1,0 @@
-- name: Ensure administrators are members of the wheel group
-  ansible.builtin.user:
-    name: "{{ item }}"
-    groups: wheel
-    append: true
-  loop: "{{ administrators }}" 

@@ -1,0 +1,12 @@
+- name: Running Ansible SFTP Server Playbook
+  hosts: all
+  become: true
+  remote_user: ansible
+
+  roles:
+    - wells_fargo_accounts
+    - authorized_keys
+    - sftp
+    - mfa
+    - administrators 
+    - firewall

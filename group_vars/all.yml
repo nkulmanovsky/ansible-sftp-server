@@ -1,0 +1,32 @@
+administrators:
+  - user
+  - new-user
+
+ssh_users:
+  - wfargo
+  - wfargo-tool
+  - user
+  - new-user
+
+firewall:
+  - set_default_zone: drop
+  - zone: dmz
+    service: ssh
+    state: enabled
+    masquerade: no
+    runtime: true
+    permanent: true
+    source: 
+      - 10.10.10.10/32
+      - 192.168.2.0/24
+      - 172.16.4.6/32
+
+  - zone: drop
+    state: enabled
+    runtime: true
+    permanent: true
+    interface: ens33 
+
+#    - previous: replaced # Uncomment to reset firewall to defaults
+
+firewall_disable_conflicting_services: true

@@ -5,9 +5,9 @@ Before running the playbook login to the sftp server and create the sftp users b
 ```
 adduser <new-user>
 ```
-Users also need to be added to `ansible-sftp-server/group_vars/all.yml` under the `administrators` list. 
+Users also need to be added to `ansible-sftp-server/group_vars/all.yml` under the `ssh_users` list. There is also an administrator list that adds new users to the sudoers group. 
 ```
-administrators:
+ssh_users:
   - user
   - new-user
 ```
@@ -22,22 +22,6 @@ sudo -u ansible ansible-playbook -i <env>/hosts.yml playbook.yml
 ```
 **Configuring MFA for Administrators**
 After initial login the new user should run `google-authenticator -s /var/lib/google-authenticator/<user-name>/.google_authenticator` to set up their MFA.
-
-## Removing Users
-Run the following command on the sftp server to delete a user.
-```
-sudo userdel -r username
-```
-Once the user is removed from the system they will need to be removed from the `administrators` and `ssh_users` list in `ansible-sftp-server/group_vars/all.yml` on the control node.
-```
-administrators:
-  - user
-  - new-user
-
-ssh_users:
-  - user
-  - new-user
-```
 Their public key will also need to be removed from `/home/ansible/ssh_keys` on the control node and their `/var/lib/google-authenticator/<username>/.google_authenticator` directory on the sftp server needs to be removed by running the command below. 
 ```
 rm -r /var/lib/google-authenticator/<username>/.google_authenticator

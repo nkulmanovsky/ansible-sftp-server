@@ -21,7 +21,7 @@ Once completed the playbook can be run to execute the tasks.
 sudo -u ansible ansible-playbook -i <env>/hosts.yml playbook.yml
 ```
 **Configuring MFA for Administrators**
-
+```
 After initial login the new user needs to run `google-authenticator -s /var/lib/google-authenticator/<user-name>/.google_authenticator` to set up their MFA.
 ```
 

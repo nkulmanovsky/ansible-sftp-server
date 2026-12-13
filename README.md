@@ -1,5 +1,5 @@
 ## SFTP Server
-This repository documents the steps to configure a sftp server on RHEL10 with ansible.
+This repository documents the steps to configure a sftp server on RHEL 10 with ansible.
 ### Getting Started
 Before running the playbook login to the sftp server and create the sftp users by running the command below.
 ```

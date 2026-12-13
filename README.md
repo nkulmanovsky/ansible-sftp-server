@@ -25,6 +25,7 @@ sudo -u ansible ansible-playbook -i <env>/hosts.yml playbook.yml
 After initial login the new user needs to run `google-authenticator -s /var/lib/google-authenticator/<user-name>/.google_authenticator` to set up their MFA.
 
 **Modifying the sftp configuration**
+
 An sshd_config.d drop-in file is used to override the sshd_config template that is deployed by importing `ansible-infrastrucure-baseline/roles/mfa/tasks/main.yml` in the playbook. Edit `ansible-sftp-server/roles/sftp/files/20-sftp.conf` for sftp specific configs and `ansible-sftp-server/roles/sftp/tasks/main.yml` to edit the sftp chroot directory permissions. 
 
 Run the playbook to deploy changes. 

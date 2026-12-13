@@ -3,7 +3,7 @@ This repository documents the steps to configure a sftp server on RHEL 10 with a
 ### Getting Started
 Before running the playbook login to the sftp server and create the sftp users by running the command below.
 ```
-adduser <new-user>
+adduser new-user
 ```
 Users also need to be added to `ansible-sftp-server/group_vars/all.yml` under the `ssh_users` list. There is also an administrator list that adds new users to the sudoers group. 
 ```

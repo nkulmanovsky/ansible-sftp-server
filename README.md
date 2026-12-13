@@ -34,6 +34,7 @@ sudo -u ansible ansible-playbook -i prd/hosts.yml playbook.yml
 ```
 
 **Modifying the firewall**
+
 The firewall settings are defined in `firewall` in `ansible-sftp-server/group_vars/all.yml`. Source IPs and zones can be defined as shown in the example below. 
 ```
 firewall:
